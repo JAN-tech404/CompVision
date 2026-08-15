@@ -55,6 +55,29 @@ except ImportError:
 
 MODEL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                           "hand_landmarker.task")
+MODEL_URL = ("https://storage.googleapis.com/mediapipe-models/"
+             "hand_landmarker/hand_landmarker/float16/latest/"
+             "hand_landmarker.task")
+
+
+def _ensure_model():
+    """Download the MediaPipe hand-landmarker model if it is missing."""
+    if os.path.isfile(MODEL_PATH):
+        return
+    try:
+        import urllib.request
+    except ImportError:
+        raise SystemExit("urllib is required to download the model.")
+    print("Downloading hand_landmarker.task ...")
+    try:
+        urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+    except Exception as exc:
+        raise SystemExit(
+            f"Could not download the hand-landmarker model.\n{exc}\n"
+            "Download it manually to:\n    " + MODEL_PATH
+        )
+    print("Model downloaded.")
+
 
 TAU = 2 * math.pi
 
@@ -1218,6 +1241,8 @@ def draw_hud(frame, label, fps, circles, mode, dbg):
 def main():
     import sys as _sys
     import traceback
+
+    _ensure_model()
 
     log_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                             "portal_errors.log")
