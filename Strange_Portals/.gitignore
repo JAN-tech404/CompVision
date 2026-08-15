@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+hand_landmarker.task
+portal_errors.log
+.venv/
+venv/
