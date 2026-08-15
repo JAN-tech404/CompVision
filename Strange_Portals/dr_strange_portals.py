@@ -1,29 +1,3 @@
-"""
-Dr. Strange Hand Portals — live camera magic effect.
-OpenCV + MediaPipe hand tracking. One effect at a time.
-
-Endgame-accurate look: counter-rotating rings, a live warped "other side"
-inside every portal, golden sparks showering off the rim, embers drifting
-in the void, a honeycomb shield like Strange's flood-wall, and a giant
-gateway portal straight out of the final battle.
-
-    Gesture                     Effect
-    -------                     ------
-    index + another finger      Hold ~0.5s (or draw a circle) -> portal
-    (2+ fingers) = cast         teleport follows your palm
-    fist                        Charge a magic ring; open hand -> shockwave
-    1 finger                    Gold magic-thread trail
-    BOTH hands close together   A single portal grows between the palms
-                                (stays until separated by ~2 hand widths)
-    BOTH hands casting          A portal on each hand + red binding ropes
-
-Controls:
-    q / ESC          Quit
-    p                Force portal on first hand
-    g                Toggle the giant Endgame gateway portal
-    c                Clear effects
-"""
-
 import math
 import os
 import random

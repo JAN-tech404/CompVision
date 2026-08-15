@@ -33,7 +33,7 @@ Dr. Strange Hand Portals — a live camera magic effect. OpenCV + MediaPipe hand
 ## Installation
 
 ```bash
-git clone https://github.com/your-username/Strange_Portals.git
+git clone https://github.com/JAN-tech404/Strange_Portals.git
 cd Strange_Portals
 pip install -r requirements.txt
 ```
